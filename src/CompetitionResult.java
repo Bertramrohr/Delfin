@@ -5,8 +5,8 @@ public class CompetitionResult extends Result {
     private String competitionName;
 
     public CompetitionResult(int memberId, double time, LocalDate date,
-                             Discipline discipline, int placement, String competitionName) {
-        super(memberId, time, date, discipline);
+                             Discipline discipline, int distance, int placement, String competitionName) {
+        super(memberId, time, date, discipline, distance);
         this.placement = placement;
         this.competitionName = competitionName;
     }
@@ -21,6 +21,7 @@ public class CompetitionResult extends Result {
                 getTime() + "," +
                 getDate() + "," +
                 getDiscipline().getName() + "," +
+                getDistance() + "," +
                 placement + "," +
                 competitionName;
     }

@@ -147,20 +147,21 @@ public class FileLoader {
                 double time = Double.parseDouble(fields[2].trim());
                 LocalDate date = LocalDate.parse(fields[3].trim());
                 String disciplineName = fields[4].trim();
+                int distance = Integer.parseInt(fields[5].trim());
 
                 Discipline discipline = new Discipline(disciplineName);
 
                 if (type.equals("TRAINING")) {
                     results.add(new TrainingResult(
-                            memberId, time, date, discipline));
+                            memberId, time, date, discipline, distance));
                 }
 
                 else if (type.equals("COMPETITION")) {
-                    int placement = Integer.parseInt(fields[5].trim());
-                    String competitionName = fields[6].trim();
+                    int placement = Integer.parseInt(fields[6].trim());
+                    String competitionName = fields[7].trim();
 
                     results.add(new CompetitionResult(
-                            memberId, time, date, discipline,
+                            memberId, time, date, discipline, distance,
                             placement, competitionName));
                 }
             }

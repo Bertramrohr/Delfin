@@ -55,7 +55,7 @@ public class FileSaver {
 
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
 
-            writer.write("medlemsId,type,time,date,placement,event");
+            writer.write("medlemsId,type,time,date,disciplin,distance,placement,event");
             writer.newLine();
 
             for (Result result : results) {

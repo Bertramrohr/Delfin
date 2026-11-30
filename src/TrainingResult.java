@@ -1,8 +1,8 @@
 import java.time.LocalDate;
 
 public class TrainingResult extends Result {
-    public TrainingResult(int memberId, double time, LocalDate date, Discipline discipline) {
-        super(memberId, time, date, discipline);
+    public TrainingResult(int memberId, double time, LocalDate date, Discipline discipline, int distance) {
+        super(memberId, time, date, discipline, distance);
     }
 
     @Override
@@ -12,6 +12,7 @@ public class TrainingResult extends Result {
                 getTime() + "," +
                 getDate() + "," +
                 getDiscipline().getName() + "," +
+                getDistance() + "," +
                 "," +
                 "";
     }

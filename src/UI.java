@@ -169,7 +169,7 @@ public class UI {
 
             switch (choice) {
                 case 1 -> information();
-                case 2 -> allMemberInfo();
+                case 2 -> searchMemberById();
                 case 3 -> seeAllResults();
                 case 0 -> running = false;
                 default -> IO.println("Ugyldigt valg.");
@@ -435,68 +435,75 @@ public class UI {
 
         int resultChoice = readInt("Vælg resultattypen: ");
 
-        int id = readInt("Indtast svømmerens medlemsnummer: ");
+        if(resultChoice>=3){
+            IO.println("Indtast et gyldigt input");
+        } else {
 
-        Member member = club.findMemberById(id);
+            int id = readInt("Indtast svømmerens medlemsnummer: ");
 
-        if (member == null) {
-            IO.println("Medlemmet findes ikke.");
-            return;
-        }
+            Member member = club.findMemberById(id);
 
-        IO.println("Medlemmet hvis tid du opretter: "
-                + member.getName());
-
-        String disciplineName =
-                IO.readln("Indtast disciplinen: ");
-
-        Discipline discipline = new Discipline(disciplineName);
-
-        double resultTime = Double.parseDouble(
-                IO.readln("Indtast tiden i sekunder: ")
-        );
-
-        LocalDate resultDate =
-                readDate("Indtast datoen (yyyy-mm-dd): ");
-
-        Result result;
-
-        switch (resultChoice) {
-
-            case 1 -> result = new TrainingResult(
-                    id, resultTime, resultDate, discipline
-            );
-
-            case 2 -> {
-
-                int placement = readInt("Indtast placering: ");
-                String event = IO.readln("Indtast stævnet: ");
-
-                result = new CompetitionResult(
-                        id, resultTime, resultDate, discipline,
-                        placement, event
-                );
-            }
-
-            default -> {
-                IO.println("Ugyldigt valg.");
+            if (member == null) {
+                IO.println("Medlemmet findes ikke.");
                 return;
             }
-        }
 
-        club.addResult(result);
+            IO.println("Medlemmet hvis tid du opretter: "
+                    + member.getName());
 
-        FileSaver saver = new FileSaver();
-        saver.createResultsCsv(
-                club.getResults(), "swimmingResults.csv"
-        );
+            String disciplineName =
+                    IO.readln("Indtast disciplinen: ");
 
-        IO.println("Resultatet for "
-                + member.getName() + " er oprettet!");
-        FileLoader loader = new FileLoader();
-        List<Result> loadResults = loader.loadResults("swimmingResults.csv");
-        for (Result results : loadResults) {
-            IO.println("\n Medlems ID: " + results.getMemberId() + "\n" + "Disciplin: " + results.getDiscipline() + "\n" + "Tid: " + result.getTime() + "\n");
+            Discipline discipline = new Discipline(disciplineName);
+
+            int distance = readInt("Indtast distancen: ");
+
+            double resultTime = Double.parseDouble(
+                    IO.readln("Indtast tiden i sekunder: ")
+            );
+
+            LocalDate resultDate =
+                    readDate("Indtast datoen (yyyy-mm-dd): ");
+
+            Result result;
+
+            switch (resultChoice) {
+
+                case 1 -> result = new TrainingResult(
+                        id, resultTime, resultDate, discipline, distance
+                );
+
+                case 2 -> {
+
+                    int placement = readInt("Indtast placering: ");
+                    String event = IO.readln("Indtast stævnet: ");
+
+                    result = new CompetitionResult(
+                            id, resultTime, resultDate, discipline, distance,
+                            placement, event
+                    );
+                }
+
+                default -> {
+                    IO.println("Ugyldigt valg.");
+                    return;
+                }
+            }
+
+            club.addResult(result);
+
+            FileSaver saver = new FileSaver();
+            saver.createResultsCsv(
+                    club.getResults(), "swimmingResults.csv"
+            );
+
+            IO.println("Resultatet for "
+                    + member.getName() + " er oprettet!");
+            FileLoader loader = new FileLoader();
+            List<Result> loadResults = loader.loadResults("swimmingResults.csv");
+            for (Result results : loadResults) {
+                IO.println("\n Medlems ID: " + results.getMemberId() + "\n" + "Disciplin: " + results.getDiscipline() + "\n" + "Tid: " + result.getTime() + "\n");
+            }
         }
     }
 
