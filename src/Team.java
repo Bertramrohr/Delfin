@@ -5,13 +5,10 @@ public class Team {
     private String type; // F.eks. "junior" eller "Senior"
     private Trainer trainer;
     private List<Member> members;
-    private List<Team> teams;
-
     public Team(String type, Trainer trainer) {
         this.type = type;
         this.trainer = trainer;
         members = new ArrayList<>();
-        teams = new ArrayList<>();
     }
 
     public String getType() {
@@ -29,10 +26,13 @@ public class Team {
 
     @Override
     public String toString() {
-        return "Hold: " + getType() + " (Træner: " + (getTrainer() != null ? getTrainer().getName() +
-                "Medlemmer: " + getMembers() : "Ingen") + ")";
+        return "Hold: " + getType() + " (Træner: " + (getTrainer() != null ? getTrainer().getName(): "Ingen") +
+                "Medlemmer: " + getMembers()  + ")";
     }
 
-    public void add(List<Member> members) {
+    public void addMember(Member member) {
+        if (member != null) {
+            members.add(member);
+        }
     }
 }
