@@ -39,7 +39,7 @@ public class FileSaver {
                                 + member.getMembershipType() + delimiter
                                 + disciplines + delimiter
                                 + member.isPaid() + delimiter
-                                + member.getTeam()
+                                + (member.getTeam() !=null ? member.getTeam().getType() : "" )
                 );
 
                 writer.newLine();

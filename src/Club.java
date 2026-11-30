@@ -13,6 +13,10 @@ public class Club {
         results = new ArrayList<>();
         teams = new ArrayList<>();
 
+        teams.add(new Team("Frøerne", null));
+        teams.add(new Team("Hajerne", null));
+        teams.add(new Team("delfinerne", null));
+
         FileLoader fileLoader = new FileLoader();
 
 //        try {
