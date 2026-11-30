@@ -194,7 +194,7 @@ public class UI {
 
             switch (choice) {
                 case 1 -> searchMemberById();
-                case 2 -> information();
+                case 2 -> searchForMemberInTeam();
                 case 3 -> createResults();
                 case 4 -> seeAllResults();
                 case 0 -> running = false;
@@ -529,6 +529,12 @@ public class UI {
     private void information() {
     }
 
+    private void searchForMemberInTeam() {
+
+
+    }
+
+
     // LÆS EN DATO
     private LocalDate readDate(String prompt) {
 
@@ -542,5 +548,7 @@ public class UI {
             }
         }
     }
+
+
 }
 

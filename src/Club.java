@@ -6,10 +6,12 @@ import java.util.List;
 public class Club {
     private List<Member> members;
     private List<Result> results;
+    private List<Team> teams;
 
     public Club() {
         members = new ArrayList<>();
         results = new ArrayList<>();
+        teams = new ArrayList<>();
 
         FileLoader fileLoader = new FileLoader();
 
@@ -105,5 +107,13 @@ public class Club {
 
     public List<Result> getResults() {
         return results;
+    }
+
+    public List<Team> getTeams() {
+        return teams;
+    }
+
+    public void addToTeam(Team team){
+        teams.add(team);
     }
 }
