@@ -14,7 +14,7 @@ public class Club {
         teams = new ArrayList<>();
 
         teams.add(new Team("Frøerne (Under 18)", null));
-        teams.add(new Team("Hajerne (Under 60)(", null));
+        teams.add(new Team("Hajerne (18-60)(", null));
         teams.add(new Team("delfinerne (Over 60)", null));
 
         FileLoader fileLoader = new FileLoader();
