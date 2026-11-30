@@ -11,8 +11,13 @@ public class CompetitionResult extends Result {
         this.competitionName = competitionName;
     }
 
-    public int getPlacement() { return placement; }
-    public String getCompetitionName() { return competitionName; }
+    public int getPlacement() {
+        return placement;
+    }
+
+    public String getCompetitionName() {
+        return competitionName;
+    }
 
     @Override
     public String toCsv() {

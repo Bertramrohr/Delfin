@@ -8,6 +8,8 @@ public class Club {
     private List<Result> results;
     private List<Team> teams;
 
+
+
     public Club() {
         members = new ArrayList<>();
         results = new ArrayList<>();
@@ -116,4 +118,15 @@ public class Club {
     public void addToTeam(Team team){
         teams.add(team);
     }
-}
+
+    public List<Team> addMemberToTeam(){
+        for(Member member : members){
+            if(member instanceof CompetitiveSwimmer){
+                if(member.calculateAge()<18){
+
+                }
+            }
+        }
+    }
+
+    }
