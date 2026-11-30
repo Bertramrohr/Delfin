@@ -13,9 +13,9 @@ public class Club {
         results = new ArrayList<>();
         teams = new ArrayList<>();
 
-        teams.add(new Team("Frøerne", null));
-        teams.add(new Team("Hajerne", null));
-        teams.add(new Team("delfinerne", null));
+        teams.add(new Team("Frøerne (Under 18)", null));
+        teams.add(new Team("Hajerne (Under 60)(", null));
+        teams.add(new Team("delfinerne (Over 60)", null));
 
         FileLoader fileLoader = new FileLoader();
 
@@ -127,15 +127,27 @@ public class Club {
         teams.add(team);
     }
 
-    public List<Team> addMemberToTeam(){
-        for(Member member : members){
-            if(member instanceof CompetitiveSwimmer){
-                if(member.calculateAge()<18){
+    public boolean addMemberToTeam(int memberID, Team team) {
 
-                }
-            }
+        Member member = findMemberById(memberID);
+
+        if (member == null || team == null) {
+            return false;
         }
-        return teams;
+
+        if (!(member instanceof CompetitiveSwimmer)) {
+            return false;
+        }
+
+        if (member.getTeam() != null) {
+            member.getTeam().getMembers().remove(member);
+        }
+
+        member.setTeam(team);
+        team.addMember(member);
+
+        return true;
     }
+
 
     }

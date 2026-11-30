@@ -12,7 +12,7 @@ public class Team {
         members = new ArrayList<>();
     }
 
-    public String getType() {
+    public String getTeamName() {
         return type;
     }
 
@@ -27,7 +27,7 @@ public class Team {
 
     @Override
     public String toString() {
-        return "Hold: " + getType() + " (Træner: " + (getTrainer() != null ? getTrainer().getName() : "Ingen") + " Medlemmer: " + getMembers() + ")";
+        return "Hold: " + getTeamName() + " (Træner: " + (getTrainer() != null ? getTrainer().getName() : "Ingen") + " Medlemmer: " + getMembers() + ")";
     }
 
     public void addMember(Member member) {

@@ -132,7 +132,7 @@ public class FileLoader {
         }
 
         for (Team team : teams) {
-            if (team.getType().equalsIgnoreCase(teamName)) {
+            if (team.getTeamName().equalsIgnoreCase(teamName)) {
                 return team;
             }
         }

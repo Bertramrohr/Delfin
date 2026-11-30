@@ -185,18 +185,20 @@ public class UI {
         while (running) {
             IO.println("Menu for træner");
             IO.println("1. Søg i medlemmer (via medlemsnummer)");
-            IO.println("2. Søg i hold");
-            IO.println("3. Opret resultater");
-            IO.println("4. Se alle resultater");
+            IO.println("2. Tilføj medlem til et hold");
+            IO.println("3. Se alle hold og medlemmer");
+            IO.println("4. Opret resultater");
+            IO.println("5. Se alle resultater");
             IO.println("0. Tilbage");
 
             int choice = readInt("Vælg et nummer: ");
 
             switch (choice) {
                 case 1 -> searchMemberById();
-                case 2 -> searchForMemberInTeam();
-                case 3 -> createResults();
-                case 4 -> seeAllResults();
+                case 2 -> addMemberToATeam();
+                case 3 -> seeAllTeamsAndMembers();
+                case 4 -> createResults();
+                case 5 -> seeAllResults();
                 case 0 -> running = false;
                 default -> IO.println("Ugyldigt valg.");
             }
@@ -229,7 +231,6 @@ public class UI {
         String address = IO.readln("Indtast din adresse: ");
         String phoneNumber = IO.readln("Indtast dit telefonnummer: ");
         String email = IO.readln("Indtast din Email: ");
-        Team team = IO.readln("Indtast holdnavn: ");
 
 
         LocalDate signUpDate = LocalDate.now();
@@ -261,7 +262,7 @@ public class UI {
                 CompetitiveSwimmer swimmer =
                         new CompetitiveSwimmer(
                                 name, id, birthday, address,
-                                phoneNumber, email, signUpDate, team
+                                phoneNumber, email, signUpDate
                         );
 
                 String disciplines = IO.readln(
@@ -359,8 +360,7 @@ public class UI {
                     oldMemberInfo.getAdress(),
                     oldMemberInfo.getPhoneNumber(),
                     oldMemberInfo.getEmail(),
-                    oldMemberInfo.getSignUpDate(),
-                    oldMemberInfo.getTeam()
+                    oldMemberInfo.getSignUpDate()
             );
 
             case 4 -> newMembershipInfo = new Exerciser(
@@ -433,7 +433,7 @@ public class UI {
 
         int resultChoice = readInt("Vælg resultattypen: ");
 
-        if(resultChoice>=3){
+        if (resultChoice >= 3) {
             IO.println("Indtast et gyldigt input");
         } else {
 
@@ -527,7 +527,47 @@ public class UI {
     private void information() {
     }
 
-    private void searchForMemberInTeam() {
+    private void addMemberToATeam() throws IOException {
+
+        IO.println("\n--- Holdoversigt ---");
+        List<Team> teams = club.getTeams();
+
+        for (int i = 0; i < teams.size(); i++) {
+            IO.println((i + 1) + ". " + teams.get(i).getTeamName());
+        }
+
+        int choice = readInt("Vælg et hold: ");
+        if (choice < 1 || choice > teams.size()) {
+            IO.println("Ugyldigt holdvalg.");
+            return;
+        }
+
+        Team selectedTeam = teams.get(choice - 1);
+        int memberID = readInt("Indtast medlemsnummer på svømmeren: ");
+        boolean success = club.addMemberToTeam(memberID, selectedTeam);
+        if (!success) {
+            IO.println("Medlemmet findes ikke eller er ikke konkurrencesvømmer.");
+            return;
+        }
+
+        FileSaver saver = new FileSaver();
+        saver.saveMembers(club.getMembers(), "memberInfo.csv");
+        IO.println("Medlemmet er tilføjet til " + selectedTeam.getTeamName());
+    }
+
+    private void seeAllTeamsAndMembers() {
+        IO.println("\nHold og medlemmer");
+        List<Team> teams = club.getTeams();
+        for(Team team : teams) {
+            IO.println("\nHold: " + team.getTeamName());
+            if(team.getMembers().isEmpty()){
+                IO.println("Ingen medlemmer på holdet.");
+            } else {
+                for (Member member : team.getMembers()) {
+                    IO.println(member.getMemberID() + " " + member.getName());
+                }
+            }
+        }
 
 
     }
