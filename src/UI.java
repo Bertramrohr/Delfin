@@ -229,7 +229,7 @@ public class UI {
         String address = IO.readln("Indtast din adresse: ");
         String phoneNumber = IO.readln("Indtast dit telefonnummer: ");
         String email = IO.readln("Indtast din Email: ");
-        String team = IO.readln("Indtast holdnavn: ");
+        Team team = IO.readln("Indtast holdnavn: ");
 
 
         LocalDate signUpDate = LocalDate.now();
