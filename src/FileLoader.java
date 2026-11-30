@@ -10,7 +10,7 @@ import java.util.List;
 
 public class FileLoader {
 
-    public List<Member> loadMembers(String memberInfo)
+    public List<Member> loadMembers(String memberInfo, List<Team> teams)
             throws IOException {
 
         List<Member> members = new ArrayList<>();
@@ -32,7 +32,7 @@ public class FileLoader {
                 try {
                     String[] fields = line.split(";", -1);
 
-                    if (fields.length < 8 || fields.length > 10) {
+                    if (fields.length < 8 || fields.length > 11) {
                         IO.println("Ugyldigt antal felter på linje "
                                 + lineNumber);
                         continue;
@@ -51,33 +51,33 @@ public class FileLoader {
                     String membershipType =
                             fields[7].trim().toUpperCase();
 
-                    Member member;
+                    Member member = null;
+                    member.setPaid(Boolean.parseBoolean(fields[9].trim())
+                    );
+
+                    Team team = findTeam(fields[11].trim(), teams);
 
                     switch (membershipType) {
 
-                        case "PASSIVE" ->
-                                member = new PassiveMember(
-                                        name, memberID, birthday, address,
-                                        phoneNumber, email, signUpDate
-                                );
+                        case "PASSIVE" -> member = new PassiveMember(
+                                name, memberID, birthday, address,
+                                phoneNumber, email, signUpDate
+                        );
 
-                        case "ACTIVE" ->
-                                member = new ActiveMember(
-                                        name, memberID, birthday, address,
-                                        phoneNumber, email, signUpDate
-                                );
+                        case "ACTIVE" -> member = new ActiveMember(
+                                name, memberID, birthday, address,
+                                phoneNumber, email, signUpDate
+                        );
 
-                        case "COMPETITIVE" ->
-                                member = new CompetitiveSwimmer(
-                                        name, memberID, birthday, address,
-                                        phoneNumber, email, signUpDate
-                                );
+                        case "COMPETITIVE" -> member = new CompetitiveSwimmer(
+                                name, memberID, birthday, address,
+                                phoneNumber, email, signUpDate, team
+                        );
 
-                        case "EXERCISER" ->
-                                member = new Exerciser(
-                                        name, memberID, birthday, address,
-                                        phoneNumber, email, signUpDate
-                                );
+                        case "EXERCISER" -> member = new Exerciser(
+                                name, memberID, birthday, address,
+                                phoneNumber, email, signUpDate
+                        );
 
                         default -> {
                             IO.println("Ukendt medlemstype på linje "
@@ -100,13 +100,6 @@ public class FileLoader {
                         }
                     }
 
-                    // Indlæs betalingsstatus, hvis feltet findes
-                    if (fields.length == 10) {
-                        member.setPaid(
-                                Boolean.parseBoolean(fields[9].trim())
-                        );
-                    }
-
                     members.add(member);
 
                 } catch (NumberFormatException
@@ -119,6 +112,14 @@ public class FileLoader {
         }
 
         return members;
+    }
+
+    private Team findTeam(String teamType, List<Team> teams) {
+        for (Team team : teams) {
+            if (team.getType().equals(teamType))
+                return team;
+        }
+        return null;
     }
 
     public List<Result> loadResults(String swimmingResults)

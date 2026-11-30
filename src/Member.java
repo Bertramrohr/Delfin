@@ -11,6 +11,7 @@ public abstract class Member {
     final String email;
     final LocalDate signUpDate;
     private boolean paid;
+    private Team team;
 
 
     public Member(String name, int memberID, LocalDate birthday, String adress,
@@ -101,6 +102,14 @@ public abstract class Member {
 
     public LocalDate getSignUpDate() {
         return signUpDate;
+    }
+
+    public Team getTeam(){
+        return team;
+    }
+
+    public void setTeam(Team team){
+        this.team = team;
     }
 
     // ToString

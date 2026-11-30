@@ -206,12 +206,7 @@ public class UI {
 
     // VIS ALLE MEDLEMMERS INFORMATION
     private void allMemberInfo() throws IOException {
-
-        FileLoader loader = new FileLoader();
-        List<Member> loadMembers =
-                loader.loadMembers("memberInfo.csv");
-
-        for (Member member : loadMembers) {
+        for (Member member : club.getMembers()) {
             IO.println(
                     "Medlems navn: " + member.getName()
                             + "\nTlf: " + member.getPhoneNumber()
@@ -234,6 +229,8 @@ public class UI {
         String address = IO.readln("Indtast din adresse: ");
         String phoneNumber = IO.readln("Indtast dit telefonnummer: ");
         String email = IO.readln("Indtast din Email: ");
+        String team = IO.readln("Indtast holdnavn: ");
+
 
         LocalDate signUpDate = LocalDate.now();
 
@@ -264,7 +261,7 @@ public class UI {
                 CompetitiveSwimmer swimmer =
                         new CompetitiveSwimmer(
                                 name, id, birthday, address,
-                                phoneNumber, email, signUpDate
+                                phoneNumber, email, signUpDate, team
                         );
 
                 String disciplines = IO.readln(
@@ -362,7 +359,8 @@ public class UI {
                     oldMemberInfo.getAdress(),
                     oldMemberInfo.getPhoneNumber(),
                     oldMemberInfo.getEmail(),
-                    oldMemberInfo.getSignUpDate()
+                    oldMemberInfo.getSignUpDate(),
+                    oldMemberInfo.getTeam()
             );
 
             case 4 -> newMembershipInfo = new Exerciser(

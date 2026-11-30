@@ -8,8 +8,6 @@ public class Club {
     private List<Result> results;
     private List<Team> teams;
 
-
-
     public Club() {
         members = new ArrayList<>();
         results = new ArrayList<>();
@@ -17,8 +15,14 @@ public class Club {
 
         FileLoader fileLoader = new FileLoader();
 
+//        try {
+//            teams = fileLoader.loadTeams("teams.csv");
+//        } catch (IOException e) {
+//            IO.println("Kunne ikke læse teams: " + e.getMessage());
+//        }
+
         try {
-            members = fileLoader.loadMembers("memberInfo.csv");
+            members = fileLoader.loadMembers("memberInfo.csv", teams);
         } catch (IOException e) {
             IO.println("Kunne ikke indlæse medlemmer: " + e.getMessage());
         }
@@ -127,6 +131,7 @@ public class Club {
                 }
             }
         }
+        return teams;
     }
 
     }
