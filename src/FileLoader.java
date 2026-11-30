@@ -168,4 +168,19 @@ public class FileLoader {
 
         return results;
     }
+    public List<Result> loadResultsByMemberId(String swimmingResults, int targetMemberId)
+            throws IOException {
+
+        List<Result> allResults = loadResults(swimmingResults);
+        List<Result> memberResults = new ArrayList<>();
+
+        for (Result result : allResults) {
+            if (result.getMemberId() == targetMemberId) {
+                memberResults.add(result);
+            }
+        }
+
+        memberResults.sort(Comparator.comparingDouble(Result::getTime));
+        return memberResults;
+    }
 }

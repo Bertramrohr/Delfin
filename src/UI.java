@@ -99,6 +99,7 @@ public class UI {
             IO.println("2. Medlemmer i restance");
             IO.println("3. Data og information");
             IO.println("4. Økonomisk overblik");
+            IO.println("5. Sæt betalingsstatus (paid true/false)");
             IO.println("0. Tilbage");
             IO.println();
 
@@ -109,10 +110,49 @@ public class UI {
                 case 2 -> showMembersInArrears();
                 case 3 -> memberInformation();
                 case 4 -> showFinancialOverview();
+                case 5 -> setMemberPaidStatus();
                 case 0 -> running = false;
                 default -> IO.println("Ugyldigt valg.");
             }
         }
+    }
+
+    // SÆT BETALINGSSTATUS (TRUE / FALSE) FOR ET MEDLEM
+    private void setMemberPaidStatus() throws IOException {
+
+        IO.println("\n--- Opdater betalingsstatus ---");
+
+        int id = readInt("Indtast medlemsnummer: ");
+        Member member = club.findMemberById(id);
+
+        if (member == null) {
+            IO.println("Fandt intet medlem med medlemsnummer: " + id);
+            return;
+        }
+
+        IO.println("Medlem: " + member.getName()
+                + " | Medlemstype: " + member.getMembershipType()
+                + " | Nuværende paid: " + member.Paid());
+
+        IO.println("1. Sæt paid til true (betalt)");
+        IO.println("2. Sæt paid til false (ikke betalt / restance)");
+
+        int choice = readInt("Vælg status: ");
+
+        switch (choice) {
+            case 1 -> member.setPaid(true);
+            case 2 -> member.setPaid(false);
+            default -> {
+                IO.println("Ugyldigt valg. Betalingsstatus blev ikke ændret.");
+                return;
+            }
+        }
+
+        FileSaver saver = new FileSaver();
+        saver.saveMembers(club.getMembers(), "memberInfo.csv");
+
+        IO.println("Betalingsstatus for " + member.getName()
+                + " er nu sat til: " + member.Paid());
     }
 
     // ØKONOMISK OVERBLIK
@@ -147,6 +187,7 @@ public class UI {
 
             IO.println("Navn: " + member.getName());
             IO.println("Medlemsnummer: " + member.getMemberID());
+            IO.println("Medlemstype: " + member.getMembershipType());
             IO.println("Skyldigt beløb: "
                     + member.getArrears() + " kr.");
             IO.println("-------------------------");
@@ -188,6 +229,7 @@ public class UI {
             IO.println("2. Søg i hold");
             IO.println("3. Opret resultater");
             IO.println("4. Se alle resultater");
+            IO.println("5. Søg tider for et medlem (via medlemsnummer)");
             IO.println("0. Tilbage");
 
             int choice = readInt("Vælg et nummer: ");
@@ -197,12 +239,33 @@ public class UI {
                 case 2 -> information();
                 case 3 -> createResults();
                 case 4 -> seeAllResults();
+                case 5 -> searchResultsByMemberId();
                 case 0 -> running = false;
                 default -> IO.println("Ugyldigt valg.");
             }
         }
     }
 
+    // SØG TIDER FOR ET SPECIFIKT MEDLEM VIA MEDLEMSNUMMER
+    private void searchResultsByMemberId() throws IOException {
+
+        int id = readInt("Indtast svømmerens medlemsnummer: ");
+        Member member = club.findMemberById(id);
+        String memberName = (member != null) ? member.getName() : "Ukendt medlem";
+
+        FileLoader loader = new FileLoader();
+        List<Result> memberResults = loader.loadResultsByMemberId("swimmingResults.csv", id);
+
+        if (memberResults.isEmpty()) {
+            IO.println("\nIngen tider fundet for " + memberName + " (ID: " + id + ").");
+            return;
+        }
+
+        IO.println("\n--- Tider for " + memberName + " (ID: " + id + ") ---");
+        for (Result result : memberResults) {
+            printResultWithMemberName(result);
+        }
+    }
 
     // VIS ALLE MEDLEMMERS INFORMATION
     private void allMemberInfo() throws IOException {
@@ -214,8 +277,10 @@ public class UI {
         for (Member member : loadMembers) {
             IO.println(
                     "Medlems navn: " + member.getName()
-                            + "\nTlf: " + member.getPhoneNumber()
                             + "\nMedlems nummer: " + member.getMemberID()
+                            + "\nMedlemskabstype: " + member.getMembershipType()
+                            + "\nTlf: " + member.getPhoneNumber()
+                            + "\nBetalt (paid): " + member.Paid()
                             + "\n"
             );
         }
@@ -279,17 +344,16 @@ public class UI {
 
                 member = swimmer;
             }
-            case 4 -> {
-                member = new Exerciser(
-                        name,
-                        id,
-                        birthday,
-                        address,
-                        phoneNumber,
-                        email,
-                        signUpDate);
-            }
 
+            case 4 -> member = new Exerciser(
+                    name,
+                    id,
+                    birthday,
+                    address,
+                    phoneNumber,
+                    email,
+                    signUpDate
+            );
 
             default -> {
                 IO.println("Ugyldigt valg, medlemmet blev ikke oprettet.");
@@ -381,10 +445,16 @@ public class UI {
             }
         }
 
-        // Behold den eksisterende betalingsstatus
-        newMembershipInfo.setPaid(oldMemberInfo.isPaid());
-        int index = club.getMembers().indexOf(oldMemberInfo);
+        // Behold den eksisterende betalingsstatus og evt. discipliner
+        newMembershipInfo.setPaid(oldMemberInfo.Paid());
+        if (oldMemberInfo instanceof CompetitiveSwimmer oldSwimmer
+                && newMembershipInfo instanceof CompetitiveSwimmer newSwimmer) {
+            for (String discipline : oldSwimmer.getDisciplines()) {
+                newSwimmer.addDiscipline(discipline);
+            }
+        }
 
+        int index = club.getMembers().indexOf(oldMemberInfo);
         club.getMembers().set(index, newMembershipInfo);
 
         FileSaver saver = new FileSaver();
@@ -408,7 +478,7 @@ public class UI {
         }
     }
 
-    // VIS RESULTATER
+    // VIS RESULTATER (MED MEDLEMSNAVN)
     private void seeAllResults() throws IOException {
 
         FileLoader loader = new FileLoader();
@@ -417,12 +487,7 @@ public class UI {
                 loader.loadResults("swimmingResults.csv");
 
         for (Result result : loadResults) {
-            IO.println(
-                    "\nMedlems ID: " + result.getMemberId()
-                            + "\nDisciplin: " + result.getDiscipline()
-                            + "\nTid: " + result.getTime()
-                            + "\n"
-            );
+            printResultWithMemberName(result);
         }
     }
 
@@ -493,11 +558,25 @@ public class UI {
 
         IO.println("Resultatet for "
                 + member.getName() + " er oprettet!");
+
         FileLoader loader = new FileLoader();
         List<Result> loadResults = loader.loadResults("swimmingResults.csv");
-        for (Result results : loadResults) {
-            IO.println("\n Medlems ID: " + results.getMemberId() + "\n" + "Disciplin: " + results.getDiscipline() + "\n" + "Tid: " + result.getTime() + "\n");
+        for (Result r : loadResults) {
+            printResultWithMemberName(r);
         }
+    }
+
+    // HJÆLPEMETODE: UDSKRIV RESULTAT MED MEDLEMSNAVN + ID
+    private void printResultWithMemberName(Result result) {
+        Member member = club.findMemberById(result.getMemberId());
+        String memberName = (member != null) ? member.getName() : "Ukendt medlem";
+
+        IO.println(
+                "\nMedlem: " + memberName + " (ID: " + result.getMemberId() + ")"
+                        + "\nDisciplin: " + result.getDiscipline()
+                        + "\nTid: " + result.getTime()
+                        + "\n"
+        );
     }
 
     // VIS EGET MEDLEMSKAB OG INFORMATION
@@ -536,4 +615,3 @@ public class UI {
         }
     }
 }
-

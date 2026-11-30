@@ -63,7 +63,7 @@ public abstract class Member {
     }
 
     // Betalingsstatus
-    public boolean isPaid() {
+    public boolean Paid() {
         return paid;
     }
 
@@ -102,7 +102,6 @@ public abstract class Member {
     public LocalDate getSignUpDate() {
         return signUpDate;
     }
-
     // ToString
     @Override
     public String toString() {
@@ -118,6 +117,6 @@ public abstract class Member {
                 Betalt: %s
 
                 """, name, memberID, birthday, adress, phoneNumber,
-                email, signUpDate, getMembershipType(), paid);
+                email, signUpDate, getMembershipType(), paid ? "Ja (Betalt)" : "Nej (Restance)");
     }
 }

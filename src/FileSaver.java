@@ -38,7 +38,7 @@ public class FileSaver {
                                 + member.getSignUpDate() + delimiter
                                 + member.getMembershipType() + delimiter
                                 + disciplines + delimiter
-                                + member.isPaid()
+                                + member.Paid() + delimiter
                 );
 
                 writer.newLine();
