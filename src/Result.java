@@ -5,13 +5,15 @@ public abstract class Result {
     private double time; // Tid i sekunder (eller format efter eget valg)
     private LocalDate date;
     private Discipline discipline;
+    private int distance;
 
 
-    public Result(int memberId, double time, LocalDate date, Discipline discipline) {
+    public Result(int memberId, double time, LocalDate date, Discipline discipline, int distance) {
         this.memberId = memberId;
         this.time = time;
         this.date = date;
         this.discipline = discipline;
+        this.distance = distance;
 
     }
 
@@ -32,6 +34,10 @@ public abstract class Result {
 
     public int getMemberId() {
         return memberId;
+    }
+
+    public int getDistance(){
+        return distance;
     }
 
 

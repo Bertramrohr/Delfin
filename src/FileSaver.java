@@ -1,7 +1,6 @@
 
 import java.io.BufferedWriter;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -38,7 +37,8 @@ public class FileSaver {
                                 + member.getSignUpDate() + delimiter
                                 + member.getMembershipType() + delimiter
                                 + disciplines + delimiter
-                                + member.Paid() + delimiter
+                                + member.isPaid() + delimiter
+                                + (member.getTeam() !=null ? member.getTeam().getTeamName() : "" )
                 );
 
                 writer.newLine();
@@ -55,7 +55,7 @@ public class FileSaver {
 
         try (BufferedWriter writer = Files.newBufferedWriter(path)) {
 
-            writer.write("medlemsId,type,time,date,placement,event");
+            writer.write("medlemsId,type,time,date,disciplin,distance,placement,event");
             writer.newLine();
 
             for (Result result : results) {

@@ -1,22 +1,39 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class Team {
-        private String type; // F.eks. "Ungdom" eller "Senior"
-        private Trainer trainer;
+    private String type; // F.eks. "junior" eller "Senior"
+    private Trainer trainer;
+    private List<Member> members;
 
-        public Team(String type, Trainer trainer) {
-            this.type = type;
-            this.trainer = trainer;
-        }
+    public Team(String type, Trainer trainer) {
+        this.type = type;
+        this.trainer = trainer;
+        members = new ArrayList<>();
+    }
 
-        public String getType() {
-            return type;
-        }
+    public String getTeamName() {
+        return type;
+    }
 
-        public Trainer getTrainer() {
-            return trainer;
-        }
+    public Trainer getTrainer() {
+        return trainer;
+    }
 
-        @Override
-        public String toString() {
-            return "Hold: " + type + " (Træner: " + (trainer != null ? trainer.getName() : "Ingen") + ")";
+    public List<Member> getMembers() {
+        return members;
+    }
+
+
+    @Override
+    public String toString() {
+        return "Hold: " + getTeamName() + " (Træner: " + (getTrainer() != null ? getTrainer().getName() : "Ingen") + " Medlemmer: " + getMembers() + ")";
+    }
+
+    public void addMember(Member member) {
+        if (member != null) {
+            members.add(member);
         }
+    }
+
 }

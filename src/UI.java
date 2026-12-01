@@ -210,7 +210,7 @@ public class UI {
 
             switch (choice) {
                 case 1 -> information();
-                case 2 -> allMemberInfo();
+                case 2 -> searchMemberById();
                 case 3 -> seeAllResults();
                 case 0 -> running = false;
                 default -> IO.println("Ugyldigt valg.");
@@ -226,6 +226,10 @@ public class UI {
         while (running) {
             IO.println("Menu for træner");
             IO.println("1. Søg i medlemmer (via medlemsnummer)");
+            IO.println("2. Tilføj medlem til et hold");
+            IO.println("3. Se alle hold og medlemmer");
+            IO.println("4. Opret resultater");
+            IO.println("5. Se alle resultater");
             IO.println("2. Søg i hold");
             IO.println("3. Opret resultater");
             IO.println("4. Se alle resultater");
@@ -236,6 +240,10 @@ public class UI {
 
             switch (choice) {
                 case 1 -> searchMemberById();
+                case 2 -> addMemberToATeam();
+                case 3 -> seeAllTeamsAndMembers();
+                case 4 -> createResults();
+                case 5 -> seeAllResults();
                 case 2 -> information();
                 case 3 -> createResults();
                 case 4 -> seeAllResults();
@@ -269,12 +277,7 @@ public class UI {
 
     // VIS ALLE MEDLEMMERS INFORMATION
     private void allMemberInfo() throws IOException {
-
-        FileLoader loader = new FileLoader();
-        List<Member> loadMembers =
-                loader.loadMembers("memberInfo.csv");
-
-        for (Member member : loadMembers) {
+        for (Member member : club.getMembers()) {
             IO.println(
                     "Medlems navn: " + member.getName()
                             + "\nMedlems nummer: " + member.getMemberID()
@@ -299,6 +302,7 @@ public class UI {
         String address = IO.readln("Indtast din adresse: ");
         String phoneNumber = IO.readln("Indtast dit telefonnummer: ");
         String email = IO.readln("Indtast din Email: ");
+
 
         LocalDate signUpDate = LocalDate.now();
 
@@ -500,69 +504,75 @@ public class UI {
 
         int resultChoice = readInt("Vælg resultattypen: ");
 
-        int id = readInt("Indtast svømmerens medlemsnummer: ");
+        if (resultChoice >= 3) {
+            IO.println("Indtast et gyldigt input");
+        } else {
 
-        Member member = club.findMemberById(id);
+            int id = readInt("Indtast svømmerens medlemsnummer: ");
 
-        if (member == null) {
-            IO.println("Medlemmet findes ikke.");
-            return;
-        }
+            Member member = club.findMemberById(id);
 
-        IO.println("Medlemmet hvis tid du opretter: "
-                + member.getName());
-
-        String disciplineName =
-                IO.readln("Indtast disciplinen: ");
-
-        Discipline discipline = new Discipline(disciplineName);
-
-        double resultTime = Double.parseDouble(
-                IO.readln("Indtast tiden i sekunder: ")
-        );
-
-        LocalDate resultDate =
-                readDate("Indtast datoen (yyyy-mm-dd): ");
-
-        Result result;
-
-        switch (resultChoice) {
-
-            case 1 -> result = new TrainingResult(
-                    id, resultTime, resultDate, discipline
-            );
-
-            case 2 -> {
-
-                int placement = readInt("Indtast placering: ");
-                String event = IO.readln("Indtast stævnet: ");
-
-                result = new CompetitionResult(
-                        id, resultTime, resultDate, discipline,
-                        placement, event
-                );
-            }
-
-            default -> {
-                IO.println("Ugyldigt valg.");
+            if (member == null) {
+                IO.println("Medlemmet findes ikke.");
                 return;
             }
-        }
 
-        club.addResult(result);
+            IO.println("Medlemmet hvis tid du opretter: "
+                    + member.getName());
 
-        FileSaver saver = new FileSaver();
-        saver.createResultsCsv(
-                club.getResults(), "swimmingResults.csv"
-        );
+            String disciplineName =
+                    IO.readln("Indtast disciplinen: ");
 
-        IO.println("Resultatet for "
-                + member.getName() + " er oprettet!");
+            Discipline discipline = new Discipline(disciplineName);
 
-        FileLoader loader = new FileLoader();
-        List<Result> loadResults = loader.loadResults("swimmingResults.csv");
-        for (Result r : loadResults) {
-            printResultWithMemberName(r);
+            int distance = readInt("Indtast distancen: ");
+
+            double resultTime = Double.parseDouble(
+                    IO.readln("Indtast tiden i sekunder: ")
+            );
+
+            LocalDate resultDate =
+                    readDate("Indtast datoen (yyyy-mm-dd): ");
+
+            Result result;
+
+            switch (resultChoice) {
+
+                case 1 -> result = new TrainingResult(
+                        id, resultTime, resultDate, discipline, distance
+                );
+
+                case 2 -> {
+
+                    int placement = readInt("Indtast placering: ");
+                    String event = IO.readln("Indtast stævnet: ");
+
+                    result = new CompetitionResult(
+                            id, resultTime, resultDate, discipline, distance,
+                            placement, event
+                    );
+                }
+
+                default -> {
+                    IO.println("Ugyldigt valg.");
+                    return;
+                }
+            }
+
+            club.addResult(result);
+
+            FileSaver saver = new FileSaver();
+            saver.createResultsCsv(
+                    club.getResults(), "swimmingResults.csv"
+            );
+
+            IO.println("Resultatet for "
+                    + member.getName() + " er oprettet!");
+            FileLoader loader = new FileLoader();
+            List<Result> loadResults = loader.loadResults("swimmingResults.csv");
+            for (Result results : loadResults) {
+                IO.println("\n Medlems ID: " + results.getMemberId() + "\n" + "Disciplin: " + results.getDiscipline() + "\n" + "Tid: " + result.getTime() + "\n");
+            }
         }
     }
 
@@ -601,6 +611,52 @@ public class UI {
     private void information() {
     }
 
+    private void addMemberToATeam() throws IOException {
+
+        IO.println("\n--- Holdoversigt ---");
+        List<Team> teams = club.getTeams();
+
+        for (int i = 0; i < teams.size(); i++) {
+            IO.println((i + 1) + ". " + teams.get(i).getTeamName());
+        }
+
+        int choice = readInt("Vælg et hold: ");
+        if (choice < 1 || choice > teams.size()) {
+            IO.println("Ugyldigt holdvalg.");
+            return;
+        }
+
+        Team selectedTeam = teams.get(choice - 1);
+        int memberID = readInt("Indtast medlemsnummer på svømmeren: ");
+        boolean success = club.addMemberToTeam(memberID, selectedTeam);
+        if (!success) {
+            IO.println("Medlemmet findes ikke eller er ikke konkurrencesvømmer.");
+            return;
+        }
+
+        FileSaver saver = new FileSaver();
+        saver.saveMembers(club.getMembers(), "memberInfo.csv");
+        IO.println("Medlemmet er tilføjet til " + selectedTeam.getTeamName());
+    }
+
+    private void seeAllTeamsAndMembers() {
+        IO.println("\nHold og medlemmer");
+        List<Team> teams = club.getTeams();
+        for(Team team : teams) {
+            IO.println("\nHold: " + team.getTeamName());
+            if(team.getMembers().isEmpty()){
+                IO.println("Ingen medlemmer på holdet.");
+            } else {
+                for (Member member : team.getMembers()) {
+                    IO.println(member.getMemberID() + " " + member.getName());
+                }
+            }
+        }
+
+
+    }
+
+
     // LÆS EN DATO
     private LocalDate readDate(String prompt) {
 
@@ -614,4 +670,7 @@ public class UI {
             }
         }
     }
+
+
 }
+
