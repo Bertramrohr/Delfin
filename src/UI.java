@@ -205,7 +205,7 @@ public class UI {
 
         while (running) {
             IO.println("\n--- Data og information ---");
-            IO.println("1. Hold og træning");
+            IO.println("1. Holdoplysninger");
             IO.println("2. Kontaktinformation");
             IO.println("3. Resultater");
             IO.println("0. Tilbage");
@@ -213,7 +213,7 @@ public class UI {
             int choice = readInt("Vælg et nummer: ");
 
             switch (choice) {
-                case 1 -> information();
+                case 1 -> seeAllTeamsAndMembers();
                 case 2 -> searchMemberById();
                 case 3 -> seeAllResults();
                 case 0 -> running = false;
@@ -234,6 +234,7 @@ public class UI {
             IO.println("3. Se alle hold og medlemmer");
             IO.println("4. Opret resultater");
             IO.println("5. Søg tider for et medlem (via medlemsnummer)");
+            IO.println("6. Se alle resultater");
             IO.println("0. Tilbage");
 
             int choice = readInt("Vælg et nummer: ");
@@ -244,6 +245,7 @@ public class UI {
                 case 3 -> seeAllTeamsAndMembers();
                 case 4 -> createResults();
                 case 5 -> searchResultsByMemberId();
+                case 6 -> seeAllResults();
                 case 0 -> running = false;
                 default -> IO.println("Ugyldigt valg.");
             }
@@ -580,7 +582,8 @@ public class UI {
         IO.println(
                 "\nMedlem: " + memberName + " (ID: " + result.getMemberId() + ")"
                         + "\nDisciplin: " + result.getDiscipline()
-                        + "\nTid: " + result.getTime()
+                        + "\nTid(s): " + result.getTime()
+                        + "\nDistance(m): " + result.getDistance()
                         + "\n"
         );
     }
@@ -609,9 +612,10 @@ public class UI {
 
     private void addMemberToATeam() throws IOException {
 
+        int memberID = readInt("Indtast medlemsnummer på svømmeren: ");
+
         IO.println("\n--- Holdoversigt ---");
         List<Team> teams = club.getTeams();
-
         for (int i = 0; i < teams.size(); i++) {
             IO.println((i + 1) + ". " + teams.get(i).getTeamName());
         }
@@ -623,7 +627,6 @@ public class UI {
         }
 
         Team selectedTeam = teams.get(choice - 1);
-        int memberID = readInt("Indtast medlemsnummer på svømmeren: ");
         boolean success = club.addMemberToTeam(memberID, selectedTeam);
         if (!success) {
             IO.println("Medlemmet findes ikke eller er ikke konkurrencesvømmer.");
@@ -639,7 +642,7 @@ public class UI {
         IO.println("\nHold og medlemmer");
         List<Team> teams = club.getTeams();
         for(Team team : teams) {
-            IO.println("\nHold: " + team.getTeamName());
+            IO.println("\nHold: " + team.getTeamName() +" - "+ team.getTrainer());
             if(team.getMembers().isEmpty()){
                 IO.println("Ingen medlemmer på holdet.");
             } else {
