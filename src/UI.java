@@ -2,7 +2,7 @@
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
-
+import java.util.Map;
 public class UI {
 
     private final Club club;
@@ -51,12 +51,16 @@ public class UI {
             IO.println("Menu for formand");
             IO.println();
             IO.println("1. Medlemskab");
+            IO.println("2. TOP 5 Leaderboard");
+            IO.println("Full Leaderboard");
             IO.println("0. Tilbage");
 
             int choice = readInt("Vælg et nummer fra menuen: ");
 
             switch (choice) {
                 case 1 -> chairmanMembership();
+                case 2 -> showTop5SwimmersOverview();
+                case 3 -> showFullLeaderboard();
                 case 0 -> running = false;
                 default -> IO.println("Ugyldigt valg.");
             }
@@ -664,5 +668,106 @@ public class UI {
     }
 
 
+    private void showTop5SwimmersOverview() throws IOException {
+        // Sikrer at nyeste resultater fra fil er indlæst i club, hvis de er gemt i swimmingResults.csv
+        FileLoader loader = new FileLoader();
+        List<Result> loadedResults = loader.loadResults("swimmingResults.csv");
+        club.getResults().clear();
+        for (Result r : loadedResults) {
+            club.addResult(r);
+        }
+
+        Map<String, Map<String, List<Club.TopSwimmerEntry>>> overview =
+                club.getTop5SwimmersByDisciplineAndAgeGroup();
+
+        IO.println("\n================ TOP 5 SVØMMERE PR. DISCIPLIN ================");
+
+        for (var disciplineEntry : overview.entrySet()) {
+            String discipline = disciplineEntry.getKey();
+            String capitalDiscipline = discipline.substring(0, 1).toUpperCase() + discipline.substring(1);
+
+            IO.println("\n--- Disciplin: " + capitalDiscipline + " ---");
+
+            printAgeGroupTop5("Junior (< 18 år)", disciplineEntry.getValue().get("JUNIOR"));
+            printAgeGroupTop5("Senior (18+ år)", disciplineEntry.getValue().get("SENIOR"));
+        }
+    }
+
+    private void printAgeGroupTop5(String label, List<Club.TopSwimmerEntry> entries) {
+        IO.println("  " + label + ":");
+        if (entries == null || entries.isEmpty()) {
+            IO.println("    Ingen registrerede tider.");
+            return;
+        }
+
+        int rank = 1;
+        for (Club.TopSwimmerEntry entry : entries) {
+            IO.println("    " + rank + ". "
+                    + entry.getMember().getName()
+                    + " (ID: " + entry.getMember().getMemberID() + ")"
+                    + " - Tid: " + entry.getBestResult().getTime() + " sek.");
+            rank++;
+        }
+    }
+    private void showFullLeaderboard() throws IOException {
+        FileLoader loader = new FileLoader();
+        List<Result> loadedResults = loader.loadResults("swimmingResults.csv");
+        club.getResults().clear();
+        for (Result r : loadedResults) {
+            club.addResult(r);
+        }
+
+        String disciplineFilter = IO.readln("\nFiltrér på disciplin (eller skriv 'alle'): ").trim();
+        IO.println("Filtrér på aldersgruppe:");
+        IO.println("1. Alle");
+        IO.println("2. Junior (< 18 år)");
+        IO.println("3. Senior (18+ år)");
+        int ageChoice = readInt("Vælg: ");
+
+        String ageGroupFilter = switch (ageChoice) {
+            case 2 -> "JUNIOR";
+            case 3 -> "SENIOR";
+            default -> "alle";
+        };
+
+        List<Club.LeaderboardEntry> leaderboard =
+                club.getFullLeaderboard(disciplineFilter, ageGroupFilter);
+
+        IO.println("\n==================== FULD LEADERBOARD ====================");
+        if (leaderboard.isEmpty()) {
+            IO.println("Ingen resultater matcher det valgte filter.");
+            return;
+        }
+
+        for (Club.LeaderboardEntry entry : leaderboard) {
+            Member m = entry.getMember();
+            Result r = entry.getResult();
+
+            String memberName = (m != null) ? m.getName() : "Ukendt medlem";
+            String memberType = (m != null) ? m.getMembershipType() : "Ukendt";
+            String ageInfo = (m != null) ? m.calculateAge() + " år" : "Ukendt alder";
+            String paidInfo = (m != null) ? String.valueOf(m.isPaid()) : "Ukendt";
+
+            StringBuilder details = new StringBuilder();
+            details.append("#").append(entry.getRank())
+                    .append(" | Tid: ").append(r.getTime()).append(" sek.")
+                    .append(" | Medlem: ").append(memberName).append(" (ID: ").append(r.getMemberId()).append(")")
+                    .append(" | Alder: ").append(ageInfo).append(" (").append(entry.getAgeGroup()).append(")")
+                    .append(" | Type: ").append(memberType)
+                    .append(" | Betalt: ").append(paidInfo)
+                    .append(" | Disciplin: ").append(r.getDiscipline())
+                    .append(" | Dato: ").append(r.getDate());
+
+            if (r instanceof CompetitionResult comp) {
+                details.append(" | Type: Konkurrence")
+                        .append(" | Stævne: ").append(comp.getCompetitionName())
+                        .append(" | Placering: ").append(comp.getPlacement());
+            } else if (r instanceof TrainingResult) {
+                details.append(" | Type: Træning");
+            }
+
+            IO.println(details);
+        }
+    }
 }
 
