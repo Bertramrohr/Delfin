@@ -13,17 +13,11 @@ public class Club {
         results = new ArrayList<>();
         teams = new ArrayList<>();
 
-        teams.add(new Team("Frøerne (Under 18)", null));
-        teams.add(new Team("Hajerne (18-60)(", null));
-        teams.add(new Team("delfinerne (Over 60)", null));
+        teams.add(new Team("Frøerne (Under 18)", new Trainer("Signe")));
+        teams.add(new Team("Hajerne (18-60)(", new Trainer("Jacob")));
+        teams.add(new Team("delfinerne (Over 60)", new Trainer("Ulrik")));
 
         FileLoader fileLoader = new FileLoader();
-
-//        try {
-//            teams = fileLoader.loadTeams("teams.csv");
-//        } catch (IOException e) {
-//            IO.println("Kunne ikke læse teams: " + e.getMessage());
-//        }
 
         try {
             members = fileLoader.loadMembers("memberInfo.csv", teams);
