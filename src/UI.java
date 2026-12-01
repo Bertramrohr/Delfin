@@ -608,9 +608,10 @@ public class UI {
 
     private void addMemberToATeam() throws IOException {
 
+        int memberID = readInt("Indtast medlemsnummer på svømmeren: ");
+
         IO.println("\n--- Holdoversigt ---");
         List<Team> teams = club.getTeams();
-
         for (int i = 0; i < teams.size(); i++) {
             IO.println((i + 1) + ". " + teams.get(i).getTeamName());
         }
@@ -622,7 +623,6 @@ public class UI {
         }
 
         Team selectedTeam = teams.get(choice - 1);
-        int memberID = readInt("Indtast medlemsnummer på svømmeren: ");
         boolean success = club.addMemberToTeam(memberID, selectedTeam);
         if (!success) {
             IO.println("Medlemmet findes ikke eller er ikke konkurrencesvømmer.");
