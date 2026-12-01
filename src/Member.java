@@ -64,7 +64,7 @@ public abstract class Member {
     }
 
     // Betalingsstatus
-    public boolean Paid() {
+    public boolean isPaid() {
         return paid;
     }
 

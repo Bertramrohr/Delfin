@@ -132,7 +132,7 @@ public class UI {
 
         IO.println("Medlem: " + member.getName()
                 + " | Medlemstype: " + member.getMembershipType()
-                + " | Nuværende paid: " + member.Paid());
+                + " | Nuværende paid: " + member.isPaid());
 
         IO.println("1. Sæt paid til true (betalt)");
         IO.println("2. Sæt paid til false (ikke betalt / restance)");
@@ -152,7 +152,7 @@ public class UI {
         saver.saveMembers(club.getMembers(), "memberInfo.csv");
 
         IO.println("Betalingsstatus for " + member.getName()
-                + " er nu sat til: " + member.Paid());
+                + " er nu sat til: " + member.isPaid());
     }
 
     // ØKONOMISK OVERBLIK
@@ -229,10 +229,6 @@ public class UI {
             IO.println("2. Tilføj medlem til et hold");
             IO.println("3. Se alle hold og medlemmer");
             IO.println("4. Opret resultater");
-            IO.println("5. Se alle resultater");
-            IO.println("2. Søg i hold");
-            IO.println("3. Opret resultater");
-            IO.println("4. Se alle resultater");
             IO.println("5. Søg tider for et medlem (via medlemsnummer)");
             IO.println("0. Tilbage");
 
@@ -243,10 +239,6 @@ public class UI {
                 case 2 -> addMemberToATeam();
                 case 3 -> seeAllTeamsAndMembers();
                 case 4 -> createResults();
-                case 5 -> seeAllResults();
-                case 2 -> information();
-                case 3 -> createResults();
-                case 4 -> seeAllResults();
                 case 5 -> searchResultsByMemberId();
                 case 0 -> running = false;
                 default -> IO.println("Ugyldigt valg.");
@@ -283,7 +275,7 @@ public class UI {
                             + "\nMedlems nummer: " + member.getMemberID()
                             + "\nMedlemskabstype: " + member.getMembershipType()
                             + "\nTlf: " + member.getPhoneNumber()
-                            + "\nBetalt (paid): " + member.Paid()
+                            + "\nBetalt (paid): " + member.isPaid()
                             + "\n"
             );
         }
@@ -450,7 +442,7 @@ public class UI {
         }
 
         // Behold den eksisterende betalingsstatus og evt. discipliner
-        newMembershipInfo.setPaid(oldMemberInfo.Paid());
+        newMembershipInfo.setPaid(oldMemberInfo.isPaid());
         if (oldMemberInfo instanceof CompetitiveSwimmer oldSwimmer
                 && newMembershipInfo instanceof CompetitiveSwimmer newSwimmer) {
             for (String discipline : oldSwimmer.getDisciplines()) {
@@ -570,8 +562,8 @@ public class UI {
                     + member.getName() + " er oprettet!");
             FileLoader loader = new FileLoader();
             List<Result> loadResults = loader.loadResults("swimmingResults.csv");
-            for (Result results : loadResults) {
-                IO.println("\n Medlems ID: " + results.getMemberId() + "\n" + "Disciplin: " + results.getDiscipline() + "\n" + "Tid: " + result.getTime() + "\n");
+            for (Result r : loadResults) {
+                printResultWithMemberName(r);
             }
         }
     }
@@ -648,7 +640,7 @@ public class UI {
                 IO.println("Ingen medlemmer på holdet.");
             } else {
                 for (Member member : team.getMembers()) {
-                    IO.println(member.getMemberID() + " " + member.getName());
+                    IO.println("Medlemsnummer: " + member.getMemberID() + ", "+"Medlemsnavn: " + member.getName());
                 }
             }
         }
