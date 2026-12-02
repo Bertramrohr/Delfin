@@ -11,7 +11,7 @@ public class UI {
         this.club = club;
     }
 
-    public void run() throws IOException {
+    public void run() {
 
         boolean running = true;
 
@@ -43,7 +43,7 @@ public class UI {
     }
 
     // ADMINISTRATORMENU
-    private void chairmanMenu() throws IOException {
+    private void chairmanMenu() {
 
         boolean running = true;
 
@@ -67,7 +67,7 @@ public class UI {
         }
     }
 
-    private void chairmanMembership() throws IOException {
+    private void chairmanMembership() {
 
         boolean running = true;
 
@@ -92,7 +92,7 @@ public class UI {
     }
 
     // KASSERERMENU
-    private void cashierMenu() throws IOException {
+    private void cashierMenu() {
 
         boolean running = true;
 
@@ -122,7 +122,7 @@ public class UI {
     }
 
     // SÆT BETALINGSSTATUS (TRUE / FALSE) FOR ET MEDLEM
-    private void setMemberPaidStatus() throws IOException {
+    private void setMemberPaidStatus() {
 
         IO.println("\n--- Opdater betalingsstatus ---");
 
@@ -199,7 +199,7 @@ public class UI {
     }
 
     // ADMINISTRATOR: DATA OG INFORMATION
-    private void memberInformation() throws IOException {
+    private void memberInformation() {
 
         boolean running = true;
 
@@ -223,7 +223,7 @@ public class UI {
     }
 
     // TRÆNERMENU
-    private void trainerMenu() throws IOException {
+    private void trainerMenu() {
 
         boolean running = true;
 
@@ -253,7 +253,7 @@ public class UI {
     }
 
     // SØG TIDER FOR ET SPECIFIKT MEDLEM VIA MEDLEMSNUMMER
-    private void searchResultsByMemberId() throws IOException {
+    private void searchResultsByMemberId() {
 
         int id = readInt("Indtast svømmerens medlemsnummer: ");
         Member member = club.findMemberById(id);
@@ -274,7 +274,7 @@ public class UI {
     }
 
     // VIS ALLE MEDLEMMERS INFORMATION
-    private void allMemberInfo() throws IOException {
+    private void allMemberInfo() {
         for (Member member : club.getMembers()) {
             IO.println(
                     "Medlems navn: " + member.getName()
@@ -288,7 +288,7 @@ public class UI {
     }
 
     // OPRET NYT MEDLEM
-    private void createMember() throws IOException {
+    private void createMember() {
 
         IO.println("\n--- Opret nyt medlem ---");
 
@@ -372,7 +372,7 @@ public class UI {
     }
 
     // ÆNDRE MEDLEMSKABSTYPE
-    private void changeMembershipType() throws IOException {
+    private void changeMembershipType() {
 
         IO.println("\nÆndre medlemskabstypen");
 
@@ -480,20 +480,14 @@ public class UI {
     }
 
     // VIS RESULTATER (MED MEDLEMSNAVN)
-    private void seeAllResults() throws IOException {
-
-        FileLoader loader = new FileLoader();
-
-        List<Result> loadResults =
-                loader.loadResults("swimmingResults.csv");
-
-        for (Result result : loadResults) {
+    private void seeAllResults() {
+        for (Result result : club.getResults()) {
             printResultWithMemberName(result);
         }
     }
 
     // OPRET RESULTATER
-    private void createResults() throws IOException {
+    private void createResults() {
 
         IO.println("Opret resultater for svømmeren");
         IO.println("1. Opret træningsresultat");
@@ -567,7 +561,7 @@ public class UI {
                     + member.getName() + " er oprettet!");
             FileLoader loader = new FileLoader();
             List<Result> loadResults = loader.loadResults("swimmingResults.csv");
-            for (Result r : loadResults) {
+            for (Result r : club.getResults()) {
                 printResultWithMemberName(r);
             }
         }
@@ -587,11 +581,6 @@ public class UI {
         );
     }
 
-    // VIS EGET MEDLEMSKAB OG INFORMATION
-    private void membership() {
-        // Her vises eget medlemskab, info og status.
-    }
-
     // LÆS ET HELTAL FRA BRUGEREN
     private int readInt(String prompt) {
 
@@ -606,10 +595,7 @@ public class UI {
         }
     }
 
-    private void information() {
-    }
-
-    private void addMemberToATeam() throws IOException {
+    private void addMemberToATeam() {
 
         int memberID = readInt("Indtast medlemsnummer på svømmeren: ");
 
@@ -670,14 +656,7 @@ public class UI {
     }
 
 
-    private void showTop5SwimmersOverview() throws IOException {
-        // Sikrer at nyeste resultater fra fil er indlæst i club, hvis de er gemt i swimmingResults.csv
-        FileLoader loader = new FileLoader();
-        List<Result> loadedResults = loader.loadResults("swimmingResults.csv");
-        club.getResults().clear();
-        for (Result r : loadedResults) {
-            club.addResult(r);
-        }
+    private void showTop5SwimmersOverview() {
 
         Map<String, Map<String, List<Club.TopSwimmerEntry>>> overview =
                 club.getTop5SwimmersByDisciplineAndAgeGroup();
@@ -711,11 +690,9 @@ public class UI {
             rank++;
         }
     }
-    private void showFullLeaderboard() throws IOException {
-        FileLoader loader = new FileLoader();
-        List<Result> loadedResults = loader.loadResults("swimmingResults.csv");
+    private void showFullLeaderboard() {
         club.getResults().clear();
-        for (Result r : loadedResults) {
+        for (Result r : club.getResults()) {
             club.addResult(r);
         }
 

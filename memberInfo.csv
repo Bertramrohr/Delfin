@@ -1,29 +1,29 @@
-Rasmus Hansen; 111; 2001-02-15; Albertslund Roholmsvej; 53648391; Rasmus2001@gmail.com; 2026-09-17; ACTIVE; ; false; 
-Emma Jensen; 222; 2012-05-10; København; 12345678; emma@gmail.com; 2026-09-17; ACTIVE; ; true; 
-Peter Nielsen; 333; 1960-03-20; Roskilde; 87654321; peter@gmail.com; 2026-09-17; COMPETITIVE; ; false; 
-Mathilde; 444; 2003-10-20; Hillerød; 71849361; Mathilde@mail.com; 2026-11-20; ACTIVE; ; true; 
-Bertram Storm; 555; 2003-05-23; Amager; 42435073; Bertram@gmail.com; 2026-11-23; COMPETITIVE; ; true; Hajerne (18-60)(
-Marcus; 666; 2010-07-06; KBH syd; 54146587; Marcu@email.com; 2026-11-23; COMPETITIVE; ; true; Frøerne (Under 18)
-Amalie; 1603; 2000-03-16; Kebabistan; 53314561; kebabistan@gmail.com; 2026-11-23; COMPETITIVE; ; false; 
-Benji; 777; 2001-02-11; Hillerot; 43434343; Benji@gmail.com; 2026-11-25; EXERCISER; ; true; 
-Thomas; 888; 1909-06-07; Gammelkøgelandevej; 78592303; Gamlesen@gmail.com; 2026-11-27; COMPETITIVE; ; false; delfinerne (Over 60)
-Mimi; 69; 2014-10-06; Kebabistan; 112; mimimis@gmail.com; 2026-12-01; COMPETITIVE; butterfly; false; Frøerne (Under 18)
-Sarah Frost; 67; 2013-06-07; Abevej 67; 114; ClarahFrostington@gmail.com; 2026-12-01; COMPETITIVE; hundesvÃ¸mning; false; Frøerne (Under 18)
-Andreas Mikkelsen; 901; 2005-04-12; Valby; 28765431; andreas@gmail.com; 2026-12-01; COMPETITIVE; butterfly; true; Hajerne (18-60)
-Sofie Larsen; 902; 2011-08-23; Amager; 42658193; sofie@gmail.com; 2026-12-01; COMPETITIVE; crawl; false; Frøerne (Under 18)
-Oliver Petersen; 903; 1970-11-05; Østerbro; 51827364; oliver@gmail.com; 2026-12-01; COMPETITIVE; rygcrawl; true; delfinerne (Over 60)
-Nikolaj Andersen; 904; 2004-03-15; Frederiksberg; 28765432; nikolaj@gmail.com; 2026-12-01; COMPETITIVE; butterfly; true; Hajerne (18-60)
-Laura Christensen; 905; 2010-07-22; Amager; 42658194; laura@gmail.com; 2026-12-01; COMPETITIVE; crawl; false; Frøerne (Under 18)
-Mikkel Sørensen; 906; 1998-11-09; Valby; 51827365; mikkel@gmail.com; 2026-12-01; COMPETITIVE; brystsvømning; true; Hajerne (18-60)
-Freja Nielsen; 907; 2012-02-18; København; 31582746; freja@gmail.com; 2026-12-01; COMPETITIVE; rygcrawl; false; Frøerne (Under 18)
-Emil Petersen; 908; 2001-06-30; Roskilde; 42817365; emil@gmail.com; 2026-12-01; COMPETITIVE; butterfly; true; Hajerne (18-60)
-Alma Jensen; 909; 2009-09-14; Hvidovre; 52738164; alma@gmail.com; 2026-12-01; COMPETITIVE; crawl; false; Frøerne (Under 18)
-Oscar Hansen; 910; 1995-01-27; Ballerup; 31827465; oscar@gmail.com; 2026-12-01; COMPETITIVE; brystsvømning; true; Hajerne (18-60)
-Clara Madsen; 911; 2008-05-06; Dragør; 62817354; clara@gmail.com; 2026-12-01; COMPETITIVE; rygcrawl; false; Frøerne (Under 18)
-William Larsen; 912; 1987-12-19; Gentofte; 41827365; william@gmail.com; 2026-12-01; COMPETITIVE; butterfly; true; Hajerne (18-60)
-Ida Thomsen; 913; 2013-04-11; Tårnby; 52718364; ida@gmail.com; 2026-12-01; COMPETITIVE; crawl; false; Frøerne (Under 18)
-Victor Pedersen; 914; 1960-08-03; Hillerød; 31827645; victor@gmail.com; 2026-12-01; COMPETITIVE; brystsvømning; true; delfinerne (Over 60)
-Katrine Olsen; 915; 1958-02-25; Køge; 62837451; katrine@gmail.com; 2026-12-01; COMPETITIVE; rygcrawl; false; delfinerne (Over 60)
-Alexander Holm; 916; 2006-10-17; København; 41837265; alexander@gmail.com; 2026-12-01; COMPETITIVE; butterfly; true; Hajerne (18-60)
-Nanna Eriksen; 917; 2011-12-08; Albertslund; 52718463; nanna@gmail.com; 2026-12-01; COMPETITIVE; crawl; false; Frøerne (Under 18)
-Frederik Mortensen; 918; 1949-07-21; Roskilde; 31847265; frederik@gmail.com; 2026-12-01; COMPETITIVE; brystsvømning; true; delfinerne (Over 60)
+Rasmus Hansen; 001; 2001-02-15; Albertslund Roholmsvej; 53648391; Rasmus2001@gmail.com; 2026-09-17; ACTIVE; ; false;
+Emma Jensen; 002; 2012-05-10; København; 12345678; emma@gmail.com; 2026-09-17; ACTIVE; ; true;
+Peter Nielsen; 003; 1960-03-20; Roskilde; 87654321; peter@gmail.com; 2026-09-17; COMPETITIVE; ; false;
+Mathilde; 004; 2003-10-20; Hillerød; 71849361; Mathilde@mail.com; 2026-11-20; ACTIVE; ; true;
+Bertram Storm; 005; 2003-05-23; Amager; 42435073; Bertram@gmail.com; 2026-11-23; COMPETITIVE; ; true; Hajerne (18-60)
+Marcus; 006; 2010-07-06; KBH syd; 54146587; Marcu@email.com; 2026-11-23; COMPETITIVE; ; true; Frøerne (Under 18)
+Amalie; 007; 2000-03-16; Kebabistan; 53314561; kebabistan@gmail.com; 2026-11-23; COMPETITIVE; ; false;
+Benji; 008; 2001-02-11; Hillerot; 43434343; Benji@gmail.com; 2026-11-25; EXERCISER; ; true;
+Thomas; 009; 1909-06-07; Gammelkøgelandevej; 78592303; Gamlesen@gmail.com; 2026-11-27; COMPETITIVE; ; false; delfinerne (Over 60)
+Mimi; 069; 2014-10-06; Kebabistan; 112; mimimis@gmail.com; 2026-12-01; COMPETITIVE; butterfly; false; Frøerne (Under 18)
+Sarah Frost; 067; 2013-06-07; Abevej 67; 114; ClarahFrostington@gmail.com; 2026-12-01; COMPETITIVE; hundesvÃ¸mning; false; Frøerne (Under 18)
+Andreas Mikkelsen; 012; 2005-04-12; Valby; 28765431; andreas@gmail.com; 2026-12-01; COMPETITIVE; butterfly; true; Hajerne (18-60)
+Sofie Larsen; 013; 2011-08-23; Amager; 42658193; sofie@gmail.com; 2026-12-01; COMPETITIVE; crawl; false; Frøerne (Under 18)
+Oliver Petersen; 014; 1970-11-05; Østerbro; 51827364; oliver@gmail.com; 2026-12-01; COMPETITIVE; rygcrawl; true; delfinerne (Over 60)
+Nikolaj Andersen; 015; 2004-03-15; Frederiksberg; 28765432; nikolaj@gmail.com; 2026-12-01; COMPETITIVE; butterfly; true; Hajerne (18-60)
+Laura Christensen; 016; 2010-07-22; Amager; 42658194; laura@gmail.com; 2026-12-01; COMPETITIVE; crawl; false; Frøerne (Under 18)
+Mikkel Sørensen; 017; 1998-11-09; Valby; 51827365; mikkel@gmail.com; 2026-12-01; COMPETITIVE; brystsvømning; true; Hajerne (18-60)
+Freja Nielsen; 018; 2012-02-18; København; 31582746; freja@gmail.com; 2026-12-01; COMPETITIVE; rygcrawl; false; Frøerne (Under 18)
+Emil Petersen; 019; 2001-06-30; Roskilde; 42817365; emil@gmail.com; 2026-12-01; COMPETITIVE; butterfly; true; Hajerne (18-60)
+Alma Jensen; 020; 2009-09-14; Hvidovre; 52738164; alma@gmail.com; 2026-12-01; COMPETITIVE; crawl; false; Frøerne (Under 18)
+Oscar Hansen; 021; 1995-01-27; Ballerup; 31827465; oscar@gmail.com; 2026-12-01; COMPETITIVE; brystsvømning; true; Hajerne (18-60)
+Clara Madsen; 022; 2008-05-06; Dragør; 62817354; clara@gmail.com; 2026-12-01; COMPETITIVE; rygcrawl; false; Frøerne (Under 18)
+William Larsen; 023; 1987-12-19; Gentofte; 41827365; william@gmail.com; 2026-12-01; COMPETITIVE; butterfly; true; Hajerne (18-60)
+Ida Thomsen; 024; 2013-04-11; Tårnby; 52718364; ida@gmail.com; 2026-12-01; COMPETITIVE; crawl; false; Frøerne (Under 18)
+Victor Pedersen; 025; 1960-08-03; Hillerød; 31827645; victor@gmail.com; 2026-12-01; COMPETITIVE; brystsvømning; true; delfinerne (Over 60)
+Katrine Olsen; 026; 1958-02-25; Køge; 62837451; katrine@gmail.com; 2026-12-01; COMPETITIVE; rygcrawl; false; delfinerne (Over 60)
+Alexander Holm; 027; 2006-10-17; København; 41837265; alexander@gmail.com; 2026-12-01; COMPETITIVE; butterfly; true; Hajerne (18-60)
+Nanna Eriksen; 028; 2011-12-08; Albertslund; 52718463; nanna@gmail.com; 2026-12-01; COMPETITIVE; crawl; false; Frøerne (Under 18)
+Frederik Mortensen; 029; 1949-07-21; Roskilde; 31847265; frederik@gmail.com; 2026-12-01; COMPETITIVE; brystsvømning; true; delfinerne (Over 60)

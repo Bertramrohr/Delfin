@@ -2,9 +2,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Team {
-    private String type; // F.eks. "junior" eller "Senior"
-    private Trainer trainer;
-    private List<Member> members;
+    private final String type; // F.eks. "junior" eller "Senior"
+    private final Trainer trainer;
+    private final List<Member> members;
 
     public Team(String type, Trainer trainer) {
         this.type = type;
