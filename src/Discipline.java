@@ -1,5 +1,5 @@
 public class Discipline {
-    private String name; // F.eks. "Crawl", "Butterfly", etc.
+    private final String name;
 
     public Discipline(String name) {
         this.name = name;
