@@ -86,3 +86,4 @@ public class ClubLeaderboardTest {
         assertEquals(2, seniorCrawl.get(0).result().getMemberId());
     }
 }
+
