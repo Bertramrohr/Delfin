@@ -10,7 +10,7 @@ public class FileSaver {
     private final String delimiter = "; ";
 
     public void saveMembers(List<Member> members, String memberInfo)
-            throws IOException {
+            {
 
         Path path = Path.of(memberInfo);
 
@@ -43,13 +43,15 @@ public class FileSaver {
 
                 writer.newLine();
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-    }
+            }
 
 
     public void createResultsCsv(List<Result> results,
                                  String swimmingResults)
-            throws IOException {
+            {
 
         Path path = Path.of(swimmingResults);
 
@@ -62,6 +64,8 @@ public class FileSaver {
                 writer.write(result.toCsv());
                 writer.newLine();
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
-    }
+            }
 }

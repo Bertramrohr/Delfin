@@ -709,7 +709,7 @@ public class UI {
             default -> "alle";
         };
 
-        List<Club.LeaderboardEntry> leaderboard =
+        List<LeaderboardEntry> leaderboard =
                 club.getFullLeaderboard(disciplineFilter, ageGroupFilter);
 
         IO.println("\n==================== FULD LEADERBOARD ====================");
@@ -718,9 +718,9 @@ public class UI {
             return;
         }
 
-        for (Club.LeaderboardEntry entry : leaderboard) {
-            Member m = entry.getMember();
-            Result r = entry.getResult();
+        for (LeaderboardEntry entry : leaderboard) {
+            Member m = entry.member();
+            Result r = entry.result();
 
             String memberName = (m != null) ? m.getName() : "Ukendt medlem";
             String memberType = (m != null) ? m.getMembershipType() : "Ukendt";
@@ -728,10 +728,10 @@ public class UI {
             String paidInfo = (m != null) ? String.valueOf(m.isPaid()) : "Ukendt";
 
             StringBuilder details = new StringBuilder();
-            details.append("#").append(entry.getRank())
+            details.append("#").append(entry.rank())
                     .append(" | Tid: ").append(r.getTime()).append(" sek.")
                     .append(" | Medlem: ").append(memberName).append(" (ID: ").append(r.getMemberId()).append(")")
-                    .append(" | Alder: ").append(ageInfo).append(" (").append(entry.getAgeGroup()).append(")")
+                    .append(" | Alder: ").append(ageInfo).append(" (").append(entry.ageGroup()).append(")")
                     .append(" | Type: ").append(memberType)
                     .append(" | Betalt: ").append(paidInfo)
                     .append(" | Disciplin: ").append(r.getDiscipline())

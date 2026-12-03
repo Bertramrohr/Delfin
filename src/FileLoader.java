@@ -11,7 +11,7 @@ import java.util.List;
 public class FileLoader {
 
     public List<Member> loadMembers(String memberInfo, List<Team> teams)
-            throws IOException {
+            {
 
         List<Member> members = new ArrayList<>();
         Path path = Path.of(memberInfo);
@@ -120,9 +120,11 @@ public class FileLoader {
                             + lineNumber + ". Linjen springes over.");
                 }
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
 
-        return members;
+                return members;
     }
 
 
@@ -144,7 +146,7 @@ public class FileLoader {
 
     // Indlæser svømmeresultater
     public List<Result> loadResults(String swimmingResults)
-            throws IOException {
+            {
 
         List<Result> results = new ArrayList<>();
         Path path = Path.of(swimmingResults);
@@ -190,12 +192,14 @@ public class FileLoader {
                     ));
                 }
             }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
 
-        return results;
+                return results;
     }
     public List<Result> loadResultsByMemberId(String swimmingResults, int targetMemberId)
-            throws IOException {
+            {
 
         List<Result> allResults = loadResults(swimmingResults);
         List<Result> memberResults = new ArrayList<>();

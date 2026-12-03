@@ -1,5 +1,5 @@
+import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Comparator;
@@ -228,35 +228,7 @@ public class Club {
 
         return overview;
     }
-    public static class LeaderboardEntry {
-        private final int rank;
-        private final Member member;
-        private final String ageGroup;
-        private final Result result;
 
-        public LeaderboardEntry(int rank, Member member, String ageGroup, Result result) {
-            this.rank = rank;
-            this.member = member;
-            this.ageGroup = ageGroup;
-            this.result = result;
-        }
-
-        public int getRank() {
-            return rank;
-        }
-
-        public Member getMember() {
-            return member;
-        }
-
-        public String getAgeGroup() {
-            return ageGroup;
-        }
-
-        public Result getResult() {
-            return result;
-        }
-    }
 
     /**
      * Returnerer et fuldt leaderboard sorteret efter hurtigste tid.
@@ -295,16 +267,16 @@ public class Club {
             unsorted.add(new LeaderboardEntry(0, member, ageGroup, result));
         }
 
-        unsorted.sort(Comparator.comparingDouble(entry -> entry.getResult().getTime()));
+        unsorted.sort(Comparator.comparingDouble(entry -> entry.result().getTime()));
 
         List<LeaderboardEntry> rankedLeaderboard = new ArrayList<>();
         for (int i = 0; i < unsorted.size(); i++) {
             LeaderboardEntry e = unsorted.get(i);
             rankedLeaderboard.add(new LeaderboardEntry(
                     i + 1,
-                    e.getMember(),
-                    e.getAgeGroup(),
-                    e.getResult()
+                    e.member(),
+                    e.ageGroup(),
+                    e.result()
             ));
         }
 
