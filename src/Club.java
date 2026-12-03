@@ -145,6 +145,7 @@ public class Club {
 
         return true;
     }
+
     public class TopSwimmerEntry {
         private final Member member;
         private final Result bestResult;

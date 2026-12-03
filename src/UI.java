@@ -52,7 +52,7 @@ public class UI {
             IO.println();
             IO.println("1. Medlemskab");
             IO.println("2. TOP 5 Leaderboard");
-            IO.println("Full Leaderboard");
+            IO.println("3. Full Leaderboard");
             IO.println("0. Tilbage");
 
             int choice = readInt("Vælg et nummer fra menuen: ");
@@ -447,7 +447,6 @@ public class UI {
             }
         }
 
-        // Behold den eksisterende betalingsstatus og evt. discipliner
         newMembershipInfo.setPaid(oldMemberInfo.isPaid());
         if (oldMemberInfo instanceof CompetitiveSwimmer oldSwimmer
                 && newMembershipInfo instanceof CompetitiveSwimmer newSwimmer) {
