@@ -36,7 +36,7 @@ public class MemberRepository {
             String[] fields = line.split(";", -1);
 
             if (fields.length < 8) {
-                System.out.println("Ugyldig medlemslinje: " + lineNumber);
+                IO.println("Ugyldig medlemslinje: " + lineNumber);
                 continue;
             }
 
@@ -64,7 +64,7 @@ public class MemberRepository {
                         address, phone, email, signUpDate);
 
                 if (member == null) {
-                    System.out.println("Ukendt medlemstype: " + type);
+                    IO.println("Ukendt medlemstype: " + type);
                     continue;
                 }
 
@@ -87,7 +87,7 @@ public class MemberRepository {
                 members.add(member);
 
             } catch (RuntimeException e) {
-                System.out.println("Fejl på medlemslinje "
+                IO.println("Fejl på medlemslinje "
                         + lineNumber + ": " + e.getMessage());
             }
         }

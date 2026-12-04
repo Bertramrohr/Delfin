@@ -9,9 +9,7 @@ public class UI {
     private final MemberService memberService;
     private final ResultService resultService;
 
-    public UI(Club club,
-              MemberService memberService,
-              ResultService resultService) {
+    public UI(Club club, MemberService memberService, ResultService resultService) {
 
         this.club = club;
         this.memberService = memberService;
@@ -133,8 +131,7 @@ public class UI {
 
         String name = IO.readln("Navn: ");
         int id = readInt("Medlemsnummer: ");
-        LocalDate birthday =
-                readDate("Fødselsdato (yyyy-mm-dd): ");
+        LocalDate birthday = readDate("Fødselsdato (yyyy-mm-dd): ");
 
         String address = IO.readln("Adresse: ");
         String phone = IO.readln("Telefon: ");
@@ -151,23 +148,19 @@ public class UI {
 
             case 1 -> new ActiveMember(
                     name, id, birthday, address,
-                    phone, email, LocalDate.now()
-            );
+                    phone, email, LocalDate.now());
 
             case 2 -> new PassiveMember(
                     name, id, birthday, address,
-                    phone, email, LocalDate.now()
-            );
+                    phone, email, LocalDate.now());
 
             case 3 -> new CompetitiveSwimmer(
                     name, id, birthday, address,
-                    phone, email, LocalDate.now()
-            );
+                    phone, email, LocalDate.now());
 
             case 4 -> new Exerciser(
                     name, id, birthday, address,
-                    phone, email, LocalDate.now()
-            );
+                    phone, email, LocalDate.now());
 
             default -> null;
         };
@@ -221,20 +214,11 @@ public class UI {
     // ØKONOMI
     private void showFinancialOverview() {
 
-        IO.println(
-                "Forventet indkomst: "
-                        + memberService.calculateTotalFee() + " kr."
-        );
+        IO.println("Forventet indkomst: " + memberService.calculateTotalFee() + " kr.");
 
-        IO.println(
-                "Indbetalt: "
-                        + memberService.calculateCollectedIncome() + " kr."
-        );
+        IO.println("Indbetalt: " + memberService.calculateCollectedIncome() + " kr.");
 
-        IO.println(
-                "Restance: "
-                        + memberService.calculateTotalArrears() + " kr."
-        );
+        IO.println("Restance: " + memberService.calculateTotalArrears() + " kr.");
     }
 
     private void showMembersInArrears() {
@@ -252,8 +236,7 @@ public class UI {
             IO.println(
                     member.getName()
                             + " - " + member.getMemberID()
-                            + " - " + member.getArrears() + " kr."
-            );
+                            + " - " + member.getArrears() + " kr.");
         }
     }
 
@@ -456,13 +439,9 @@ public class UI {
 
         if (result instanceof CompetitionResult competition) {
 
-            IO.println(
-                    "Stævne: " + competition.getCompetitionName()
-            );
+            IO.println("Stævne: " + competition.getCompetitionName());
 
-            IO.println(
-                    "Placering: " + competition.getPlacement()
-            );
+            IO.println("Placering: " + competition.getPlacement());
         }
     }
 
@@ -479,9 +458,7 @@ public class UI {
 
         for (String discipline : overview.keySet()) {
 
-            IO.println(
-                    "\n========== " + discipline + " =========="
-            );
+            IO.println("\n========== " + discipline + " ==========");
 
             IO.println("\n--- JUNIOR ---");
 
@@ -514,8 +491,7 @@ public class UI {
                             + entry.member().getName()
                             + " - "
                             + entry.result().getTime()
-                            + " sek."
-            );
+                            + " sek.");
         }
     }
 
@@ -541,8 +517,7 @@ public class UI {
         List<LeaderboardEntry> entries =
                 resultService.getFullLeaderboard(
                         discipline,
-                        ageGroup
-                );
+                        ageGroup);
 
         if (entries.isEmpty()) {
             IO.println("Ingen resultater fundet.");
@@ -558,8 +533,7 @@ public class UI {
                             + entry.result().getDiscipline()
                             + " - "
                             + entry.result().getTime()
-                            + " sek."
-            );
+                            + " sek.");
         }
     }
 
@@ -570,8 +544,7 @@ public class UI {
 
             try {
                 return Integer.parseInt(
-                        IO.readln(prompt).trim()
-                );
+                        IO.readln(prompt).trim());
 
             } catch (NumberFormatException e) {
                 IO.println("Indtast et gyldigt heltal.");
@@ -585,8 +558,7 @@ public class UI {
 
             try {
                 return Double.parseDouble(
-                        IO.readln(prompt).trim()
-                );
+                        IO.readln(prompt).trim());
 
             } catch (NumberFormatException e) {
                 IO.println("Indtast et gyldigt tal.");
@@ -599,14 +571,10 @@ public class UI {
         while (true) {
 
             try {
-                return LocalDate.parse(
-                        IO.readln(prompt).trim()
-                );
+                return LocalDate.parse(IO.readln(prompt).trim());
 
             } catch (RuntimeException e) {
-                IO.println(
-                        "Brug datoformatet yyyy-mm-dd."
-                );
+                IO.println("Brug datoformatet yyyy-mm-dd.");
             }
         }
     }

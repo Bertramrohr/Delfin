@@ -38,7 +38,7 @@ public class ResultRepository {
             String[] fields = line.split(",", -1);
 
             if (fields.length != 8) {
-                System.out.println("Ugyldig resultatlinje: " + (i + 1));
+                IO.println("Ugyldig resultatlinje: " + (i + 1));
                 continue;
             }
 
@@ -63,8 +63,7 @@ public class ResultRepository {
                 }
 
             } catch (RuntimeException e) {
-                System.out.println("Fejl i resultatlinje "
-                        + (i + 1) + ": " + e.getMessage());
+                IO.println("Fejl i resultatlinje " + (i + 1) + ": " + e.getMessage());
             }
         }
 

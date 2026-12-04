@@ -16,7 +16,7 @@ public class ResultService {
 
         if (result == null) {
             throw new IllegalArgumentException(
-                    "Resultat må ikke være null."
+                    "Resultat eksitere ikke."
             );
         }
 
@@ -41,9 +41,7 @@ public class ResultService {
             }
         }
 
-        results.sort(
-                Comparator.comparingDouble(Result::getTime)
-        );
+        results.sort(Comparator.comparingDouble(Result::getTime));
 
         return results;
     }
@@ -55,7 +53,7 @@ public class ResultService {
         if (discipline == null) {
             return "";
         }
-
+// "\\s" betyder den skifter alle "space" ud med "" så det altid bliver samme outcome
         return discipline
                 .trim()
                 .toLowerCase()
@@ -64,9 +62,7 @@ public class ResultService {
 
     // Henter alle resultater med mulighed for filtrering
     // på disciplin og aldersgruppe.
-    public List<LeaderboardEntry> getFullLeaderboard(
-            String disciplineFilter,
-            String ageGroupFilter) {
+    public List<LeaderboardEntry> getFullLeaderboard(String disciplineFilter, String ageGroupFilter) {
 
         List<LeaderboardEntry> entries = new ArrayList<>();
 
@@ -80,8 +76,7 @@ public class ResultService {
                 continue;
             }
 
-            String disciplineName =
-                    result.getDiscipline().getName();
+            String disciplineName = result.getDiscipline().getName();
 
             // Filtrering på disciplin
             if (disciplineFilter != null
@@ -107,8 +102,7 @@ public class ResultService {
                 continue;
             }
 
-            entries.add(
-                    new LeaderboardEntry(
+            entries.add(new LeaderboardEntry(
                             0,
                             member,
                             ageGroup,
@@ -118,8 +112,7 @@ public class ResultService {
         }
 
         // Hurtigste tid først
-        entries.sort(
-                Comparator.comparingDouble(
+        entries.sort(Comparator.comparingDouble(
                         entry -> entry.result().getTime()
                 )
         );
@@ -145,13 +138,11 @@ public class ResultService {
     }
 
     // Top 5 for en bestemt Discipline
-    public List<LeaderboardEntry> getTop5(
-            Discipline discipline,
-            String ageGroup) {
+    public List<LeaderboardEntry> getTop5(Discipline discipline, String ageGroup) {
 
         if (discipline == null) {
             throw new IllegalArgumentException(
-                    "Disciplin må ikke være null."
+                    "Disciplin er ugyldig."
             );
         }
 
@@ -159,9 +150,7 @@ public class ResultService {
     }
 
     // Top 5 for et disciplinnavn
-    public List<LeaderboardEntry> getTop5(
-            String discipline,
-            String ageGroup) {
+    public List<LeaderboardEntry> getTop5(String discipline, String ageGroup) {
 
         List<LeaderboardEntry> allEntries =
                 getFullLeaderboard(discipline, ageGroup);

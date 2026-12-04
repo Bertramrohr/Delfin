@@ -11,10 +11,10 @@ public class Club {
         results = new ArrayList<>();
         teams = new ArrayList<>();
 
-        createDefaultTeams();
+        createTeams();
     }
 
-    private void createDefaultTeams() {
+    private void createTeams() {
         teams.add(new Team("Frøerne (Under 18)", new Trainer("Signe")));
         teams.add(new Team("Hajerne (18-60)", new Trainer("Jacob")));
         teams.add(new Team("Delfinerne (Over 60)", new Trainer("Ulrik")));
@@ -69,7 +69,8 @@ public class Club {
             return false;
         }
 
-        if (member.getTeam() != null) { member.getTeam().removeMember(member);
+        if (member.getTeam() != null) {
+            member.getTeam().removeMember(member);
         }
 
         member.setTeam(team);

@@ -14,7 +14,7 @@ public class MemberService {
 
     public void createMember(Member member) throws Exception {
         if (member == null) {
-            throw new IllegalArgumentException("Medlem må ikke være null.");
+            throw new IllegalArgumentException("Ugyldigt medlem.");
         }
 
         if (club.findMemberById(member.getMemberID()) != null) {
