@@ -1,5 +1,6 @@
 public class Trainer {
-    private String name;
+
+    private final String name;
 
     public Trainer(String name) {
         this.name = name;
@@ -11,6 +12,6 @@ public class Trainer {
 
     @Override
     public String toString() {
-        return "Træner: " + name;
+        return name;
     }
 }

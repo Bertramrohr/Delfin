@@ -4,13 +4,17 @@ import java.util.List;
 
 public class CompetitiveSwimmer extends ActiveMember {
 
-    private List<String> disciplines;
+    private final List<String> disciplines;
 
-    public CompetitiveSwimmer(String name, int memberID, LocalDate birthday, String address,
-                              String phoneNumber, String email, LocalDate signUpDate) {
-        super(name, memberID, birthday, address, phoneNumber, email, signUpDate);
+    public CompetitiveSwimmer(String name, int memberID,
+                              LocalDate birthday, String address,
+                              String phoneNumber, String email,
+                              LocalDate signUpDate) {
 
-        this.disciplines = new ArrayList<>();
+        super(name, memberID, birthday, address,
+                phoneNumber, email, signUpDate);
+
+        disciplines = new ArrayList<>();
     }
 
     @Override
@@ -23,6 +27,9 @@ public class CompetitiveSwimmer extends ActiveMember {
     }
 
     public void addDiscipline(String discipline) {
-        disciplines.add(discipline);
+        if (discipline != null && !discipline.isBlank()
+                && !disciplines.contains(discipline)) {
+            disciplines.add(discipline);
+        }
     }
 }
