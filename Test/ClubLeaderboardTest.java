@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ClubLeaderboardTest {
 
     @Test
-    void testTop5SplitsJuniorAndSeniorAndKeepsBestTimePerSwimmer() {
+    void testTop5SplitsJuniorAndSeniorSortedByFastestTime() {
         Club club = new Club();
         club.getMembers().clear();
         club.getResults().clear();
@@ -27,21 +27,22 @@ public class ClubLeaderboardTest {
         club.addMember(senior1);
 
         Discipline crawl = new Discipline("Crawl");
-        // (memberId, time, date, discipline, distance)
         club.addResult(new TrainingResult(1, 35.0, LocalDate.now(), crawl, 50));
         club.addResult(new TrainingResult(1, 30.2, LocalDate.now(), crawl, 50));
         club.addResult(new TrainingResult(2, 26.8, LocalDate.now(), crawl, 50));
 
-        Map<String, Map<String, List<Club.TopSwimmerEntry>>> top5 =
-                club.getTop5SwimmersByDisciplineAndAgeGroup();
+        ResultService resultService = new ResultService(club, new ResultRepository("unused_test.csv"));
+        Map<String, Map<String, List<LeaderboardEntry>>> top5 =
+                resultService.getTop5SwimmersByDisciplineAndAgeGroup();
 
-        List<Club.TopSwimmerEntry> juniorCrawl = top5.get("crawl").get("JUNIOR");
-        List<Club.TopSwimmerEntry> seniorCrawl = top5.get("crawl").get("SENIOR");
+        List<LeaderboardEntry> juniorCrawl = top5.get("Crawl").get("JUNIOR");
+        List<LeaderboardEntry> seniorCrawl = top5.get("Crawl").get("SENIOR");
 
-        assertEquals(1, juniorCrawl.size());
-        assertEquals(30.2, juniorCrawl.get(0).getBestResult().getTime());
+        assertEquals(2, juniorCrawl.size());
+        assertEquals(30.2, juniorCrawl.get(0).result().getTime());
+        assertEquals(35.0, juniorCrawl.get(1).result().getTime());
 
         assertEquals(1, seniorCrawl.size());
-        assertEquals(26.8, seniorCrawl.get(0).getBestResult().getTime());
+        assertEquals(26.8, seniorCrawl.get(0).result().getTime());
     }
 }

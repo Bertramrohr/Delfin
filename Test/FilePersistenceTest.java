@@ -32,12 +32,11 @@ public class FilePersistenceTest {
         swimmer.addDiscipline("Rygcrawl");
         swimmer.setPaid(true);
 
-        FileSaver saver = new FileSaver();
-        saver.saveMembers(List.of(swimmer), file.toString());
+        MemberRepository repository = new MemberRepository(file.toString());
+        repository.saveAll(List.of(swimmer));
 
-        FileLoader loader = new FileLoader();
         List<Team> teams = new ArrayList<>();
-        List<Member> loaded = loader.loadMembers(file.toString(), teams);
+        List<Member> loaded = repository.loadAll(teams);
 
         assertEquals(1, loaded.size());
         assertInstanceOf(CompetitiveSwimmer.class, loaded.get(0));
@@ -59,8 +58,19 @@ public class FilePersistenceTest {
                 """;
         Files.writeString(resultsFile, csvContent);
 
-        FileLoader loader = new FileLoader();
-        List<Result> member555Results = loader.loadResultsByMemberId(resultsFile.toString(), 555);
+        Club club = new Club();
+        club.addMember(new ActiveMember(
+                "Svømmer 555", 555, LocalDate.of(2005, 5, 5),
+                "Vej 5", "12345678", "555@example.com", LocalDate.of(2024, 1, 1)
+        ));
+
+        ResultRepository repository = new ResultRepository(resultsFile.toString());
+        for (Result result : repository.loadAll()) {
+            club.addResult(result);
+        }
+
+        ResultService resultService = new ResultService(club, repository);
+        List<Result> member555Results = resultService.getResultsByMemberId(555);
 
         assertEquals(2, member555Results.size());
         assertEquals(120.5, member555Results.get(0).getTime());
